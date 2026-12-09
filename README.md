@@ -1,21 +1,31 @@
-# МШС R0.1 · модульный диагностический стенд
+# MSH R0.1 · Modular Diagnostic Bench
 
-Портфолио Феликса Бембиева. МШС предназначен для наземной проверки электрических компонентов гражданских беспилотных авиационных систем при сборке и обслуживании.
+MSH is a bench instrument for ground-based electrical checks during assembly and maintenance of civilian unmanned aircraft. Revision R0.1 is designed to check disconnected, unpowered passive wiring harnesses. A replaceable cassette adapts the main unit to a particular harness connector and pinout.
 
-![Интерфейс веб-демонстратора. Справа показан открытый корпус стенда с платой, внизу — сценарии проверки.](assets/msh-demo.png)
+![KiCad render of the MSH R0.1 carrier board](assets/msh-board.png)
 
-## Как работает первый сценарий
+## Hardware files
 
-Оператор подключает снятый обесточенный жгут через сменную кассету и выбирает профиль изделия. Сначала контрольная вставка позволяет проверить оснастку. Затем стенд сравнивает соединения жгута с ожидаемой картой. В результате оператор видит, на каком этапе нужно искать неисправность. При переходе на другой тип жгута меняются кассета и профиль.
+| File | What it contains |
+| --- | --- |
+| [Schematic PDF](hardware/r0.1/MSH_01_001_Schematic.pdf) | The original A2 engineering drawing with Russian annotations. |
+| [KiCad project](hardware/r0.1/) | The editable schematic, routed PCB, design rules, and project-local symbol and footprint libraries. |
+| [Demo screenshot](assets/msh-demo.png) | The browser-based simulator showing the enclosure, cassette options, and a sample test workflow. |
 
-## Что сделано
+Download the repository or clone it, then open `hardware/r0.1/MSH_01_001.kicad_pro` in KiCad 10. The schematic (`.kicad_sch`) and board (`.kicad_pcb`) use the library tables in the same folder. The original drawing sheet is included as `ESKD_A2.kicad_wks`.
 
-- Разработаны электрическая схема и топология четырёхслойной несущей платы R0.1 с 16 точками проверки. Подготовлена программа испытаний первой версии.
-- В настроенных проверках KiCad отчёт ERC показал 0 ошибок и предупреждений, а отчёт DRC показал 0 зарегистрированных нарушений и 0 неподключённых площадок. Сопоставление схемы и платы подтвердило совпадение по 274 площадкам. Отчёты сформированы с заданными исключениями.
-- Подготовлен браузерный демонстратор, в котором можно осмотреть корпус и плату, сменить кассету и пройти проверку на учебных данных. На изображении показан интерфейс демонстратора.
+## Test workflow
 
-Следующий этап — изготовление и сборка опытного образца, стендовые измерения и проверка на реальных жгутах. Дополнительные кассеты и диагностика электронных интерфейсов предусмотрены в развитии платформы. На изображении часть таких сценариев показана в виде концепта.
+The operator selects a harness profile and checks the cassette with a reference insert. The bench then compares the harness connections against the expected pin map. Keeping the two steps separate helps identify whether a mismatch comes from the test fixture or the harness. A different harness family can be supported with a matching cassette and profile.
 
-## Авторские права
+## Development status
 
-© Феликс Бембиев. Все права защищены. Материалы представлены для ознакомления. [Уведомление об авторских правах](COPYRIGHT.md).
+- The four-layer carrier is designed for an ESP32-S3 DevKitC-1 and supports 16 harness test points.
+- KiCad 10.0.8 reported zero ERC and DRC violations with the project settings. The PCB check also reported zero unconnected pads and zero discrepancies against the schematic. These results reflect the project's enabled checks.
+- The browser demonstrator simulates the workflow with sample data. Hardware fabrication, assembly, and bench testing are pending. Additional interface modules shown in the demo are concepts.
+
+The bundled third-party KiCad footprints retain their upstream license. [Footprint credits and license](hardware/r0.1/MSH.pretty/NOTICE.md)
+
+## Copyright notice
+
+The materials are provided for review only. [Copyright notice](COPYRIGHT.md)

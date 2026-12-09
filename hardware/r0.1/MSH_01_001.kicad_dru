@@ -1,0 +1,4 @@
+(version 1)
+(rule "DA5 - 0.5 mm pitch package lands"
+   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'DA5' && B.Reference == 'DA5'")
+   (constraint clearance (min 0.15mm)))
